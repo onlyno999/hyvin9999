@@ -1,42 +1,45 @@
-name: Decode Webpage to TXT
+name: Decode Base64 and Update TXT
 
 on:
   schedule:
     - cron: '0 0 * * *'  # 每天运行一次
   workflow_dispatch:  # 允许手动触发
 
+permissions:
+  contents: write  # 允许推送更改
+
 jobs:
   decode:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 检出仓库代码
-        uses: actions/checkout@v3
-        with:
-          persist-credentials: false  # 禁用默认的 GitHub token
+    # Step 1: 检出仓库代码
+    - name: Checkout repository
+      uses: actions/checkout@v3
 
-      - name: 设置 Python 环境
-        uses: actions/setup-python@v3
-        with:
-          python-version: '3.x'
+    # Step 2: 设置 Python 环境
+    - name: Setup Python
+      uses: actions/setup-python@v3
+      with:
+        python-version: '3.x'
 
-      - name: 安装依赖
-        run: pip install requests
+    # Step 3: 安装 requests 库
+    - name: Install dependencies
+      run: pip install requests
 
-      - name: 运行解码脚本
-        run: python decode.py
+    # Step 4: 运行解码 Python 脚本
+    - name: Run decoding script
+      run: python decode.py
 
-      - name: 配置 Git 用户信息
-        run: |
-          git config --global user.name "github-actions"
-          git config --global user.email "github-actions@github.com"
-
-      - name: 允许 GitHub Actions 进行推送
-        run: |
-          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
-
-      - name: 提交解码后的 TXT 文件
-        run: |
+    # Step 5: 检查 decoded_output.txt 是否有变化并提交
+    - name: Commit changes if decoded_output.txt is updated
+      run: |
+        git config --local user.name "github-actions"
+        git config --local user.email "actions@github.com"
+        if [ -n "$(git status decoded_output.txt --porcelain)" ]; then
           git add decoded_output.txt
-          git commit -m "更新解码后的 TXT 文件" || echo "No changes to commit"
-          git push origin main
+          git commit -m "Update decoded Base64 content"
+          git push
+        else
+          echo "No changes to commit"
+        fi
