@@ -1,6 +1,6 @@
 import requests
-import re
 import base64
+import re
 
 # 目标网页
 URL = "https://alvin999.nbonlyno999.workers.dev/"
@@ -12,33 +12,36 @@ headers = {
 response = requests.get(URL, headers=headers)
 
 if response.status_code == 200:
-    print("网页获取成功")
+    print("✅ 网页获取成功")
     html_content = response.text
 
-    # 查找 Base64 编码的内容
-    base64_matches = re.findall(r'data:.*?;base64,([\w+/=]+)', html_content)
-
-    if not base64_matches:
-        print("没有找到 Base64 编码的内容")
-    else:
-        print(f"找到 {len(base64_matches)} 个 Base64 编码")
+    # 提取 Hy2/Hy3/Hysteria 链接的 Base64 部分
+    base64_matches = re.findall(r'[\w+/=]+', html_content)
 
     decoded_text = ""
+    success_count = 0
+
     for i, base64_str in enumerate(base64_matches):
         try:
-            decoded_bytes = base64.b64decode(base64_str)
-            decoded_str = decoded_bytes.decode("utf-8", errors="ignore")
-            decoded_text += f"Decoded text {i+1}:\n{decoded_str}\n\n"
-            print(f"解码成功，第{i+1}个 Base64 内容")
-        except Exception as e:
-            print(f"Base64 解码失败: {e}")
+            # 只有长度是 4 的倍数的字符串才可能是有效 Base64
+            if len(base64_str) % 4 == 0:
+                decoded_bytes = base64.b64decode(base64_str)
+                decoded_str = decoded_bytes.decode("utf-8", errors="ignore")
+                
+                # 过滤掉非代理协议的内容
+                if any(proto in decoded_str.lower() for proto in ["http", "hy", "hysteria"]):
+                    decoded_text += f"Decoded text {success_count+1}:\n{decoded_str}\n\n"
+                    success_count += 1
+                    print(f"✅ 成功解码第 {success_count} 个 Base64 内容")
+        except Exception:
+            pass  # 忽略解码失败的内容
 
-    # 如果有解码内容，则保存
-    if decoded_text:
+    # 只有找到有效数据时才写入文件
+    if success_count > 0:
         with open("decoded_output.txt", "w", encoding="utf-8") as f:
             f.write(decoded_text)
-        print("解码完成，文件已保存为 decoded_output.txt")
+        print(f"🎉 解码完成，共解码 {success_count} 个 Base64 内容，已保存为 decoded_output.txt")
     else:
-        print("没有解码内容，未生成文件")
+        print("❌ 没有有效的 Base64 数据解码")
 else:
-    print("无法访问目标网页")
+    print("❌ 无法访问目标网页")
