@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: 检出仓库代码
         uses: actions/checkout@v3
+        with:
+          persist-credentials: false  # 禁用默认的 GitHub token
 
       - name: 设置 Python 环境
         uses: actions/setup-python@v3
@@ -24,11 +26,17 @@ jobs:
       - name: 运行解码脚本
         run: python decode.py
 
+      - name: 配置 Git 用户信息
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@github.com"
+
+      - name: 允许 GitHub Actions 进行推送
+        run: |
+          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
+
       - name: 提交解码后的 TXT 文件
-         run: |
-    git config --global user.name "github-actions"
-    git config --global user.email "github-actions@github.com"
-    git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
-    git add decoded_output.txt
-    git commit -m "更新解码后的 TXT 文件" || echo "No changes to commit"
-    git push origin main
+        run: |
+          git add decoded_output.txt
+          git commit -m "更新解码后的 TXT 文件" || echo "No changes to commit"
+          git push origin main
