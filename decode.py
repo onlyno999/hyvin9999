@@ -5,7 +5,7 @@ import re
 # 目标网页列表
 URLS = [
     "https://alvin999.nbonlyno999.workers.dev/",
-    "https://gob64.topmarco.tech",  # 替换为你的其他网页    ""
+    "https://gob64.topmarco.tech",
     "https://subscheck.isfree.pp.ua/base64.txt",
     "https://raw.githubusercontent.com/shaoyouvip/free/refs/heads/main/base64.txt",
     "https://gitlab.com/api/v4/projects/67260964/repository/files/yyyy02We%2FqQRLivILf/raw?ref=main&private"
@@ -27,9 +27,22 @@ for url in URLS:
         if response.status_code == 200:
             print(f"✅ {url} 网页获取成功")
 
-            # 提取 Base64 片段
-            base64_matches = re.findall(r'[\w+/=]+', response.text)
+            # 获取网页内容
+            html_content = response.text
 
+            # 直接提取代理相关的内容
+            proxy_matches = re.findall(r'((?:https?|hy|hysteria)://[^\s]+)', html_content)
+
+            # 提取 Base64 片段
+            base64_matches = re.findall(r'[\w+/=]+', html_content)
+
+            # 先处理明文代理链接（无需解码）
+            for proxy in proxy_matches:
+                decoded_text += f"From {url} (Already Decoded):\n{proxy}\n\n"
+                total_decoded += 1
+                print(f"✅ 发现已解码代理链接：{proxy}")
+
+            # 再处理 Base64 编码数据
             for base64_str in base64_matches:
                 try:
                     # 只有长度是 4 的倍数的字符串才可能是有效 Base64
@@ -55,6 +68,6 @@ for url in URLS:
 if total_decoded > 0:
     with open("decoded_output.txt", "w", encoding="utf-8") as f:
         f.write(decoded_text)
-    print(f"🎉 解码完成，共解码 {total_decoded} 个 Base64 内容，已保存到 decoded_output.txt")
+    print(f"🎉 处理完成，共收集 {total_decoded} 个代理链接，已保存到 decoded_output.txt")
 else:
-    print("❌ 没有找到有效的 Base64 数据")
+    print("❌ 没有找到有效的代理数据")
