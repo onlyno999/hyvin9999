@@ -2,7 +2,7 @@ import requests
 import base64
 import re
 
-# 目标网页列表
+# 目标网页列表（可以添加多个）
 URLS = [
     "https://alvin999.nbonlyno999.workers.dev/",
     "https://gob64.topmarco.tech",
@@ -11,13 +11,16 @@ URLS = [
     "https://gitlab.com/api/v4/projects/67260964/repository/files/yyyy02We%2FqQRLivILf/raw?ref=main&private"
 ]
 
+# 代理协议关键词（支持 trojan, hysteria2, vless, ss, hy）
+PROTOCOLS = ["trojan://", "hysteria2://", "vless://", "ss://", "hy://"]
+
 # 请求头，模拟正常浏览器访问
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
 
 decoded_text = ""
-total_decoded = 0
+total_found = 0
 
 for url in URLS:
     try:
@@ -30,19 +33,17 @@ for url in URLS:
             # 获取网页内容
             html_content = response.text
 
-            # 直接提取代理相关的内容
-            proxy_matches = re.findall(r'((?:https?|hy|hysteria)://[^\s]+)', html_content)
+            # **1️⃣ 直接提取明文代理地址**
+            proxy_matches = re.findall(r'(trojan://[^\s]+|hysteria2://[^\s]+|vless://[^\s]+|ss://[^\s]+|hy://[^\s]+)', html_content)
 
-            # 提取 Base64 片段
-            base64_matches = re.findall(r'[\w+/=]+', html_content)
-
-            # 先处理明文代理链接（无需解码）
             for proxy in proxy_matches:
                 decoded_text += f"From {url} (Already Decoded):\n{proxy}\n\n"
-                total_decoded += 1
-                print(f"✅ 发现已解码代理链接：{proxy}")
+                total_found += 1
+                print(f"✅ 发现明文代理地址：{proxy}")
 
-            # 再处理 Base64 编码数据
+            # **2️⃣ 提取 Base64 片段**
+            base64_matches = re.findall(r'[\w+/=]+', html_content)
+
             for base64_str in base64_matches:
                 try:
                     # 只有长度是 4 的倍数的字符串才可能是有效 Base64
@@ -51,12 +52,12 @@ for url in URLS:
                         decoded_str = decoded_bytes.decode("utf-8", errors="ignore")
 
                         # 只保留可能是代理链接的内容
-                        if any(proto in decoded_str.lower() for proto in ["http", "hy", "hysteria"]):
+                        if any(proto in decoded_str.lower() for proto in PROTOCOLS):
                             decoded_text += f"Decoded from {url}:\n{decoded_str}\n\n"
-                            total_decoded += 1
-                            print(f"✅ 成功解码 {total_decoded} 个 Base64 内容")
+                            total_found += 1
+                            print(f"✅ 成功解码 Base64 内容：{decoded_str}")
                 except Exception:
-                    pass  # 忽略错误
+                    pass  # 忽略解码错误
 
         else:
             print(f"❌ {url} 访问失败，状态码: {response.status_code}")
@@ -64,10 +65,10 @@ for url in URLS:
     except Exception as e:
         print(f"⚠️ 访问 {url} 时出错: {e}")
 
-# 只有解码成功时才写入文件
-if total_decoded > 0:
+# 只有找到代理数据时才写入文件
+if total_found > 0:
     with open("decoded_output.txt", "w", encoding="utf-8") as f:
         f.write(decoded_text)
-    print(f"🎉 处理完成，共收集 {total_decoded} 个代理链接，已保存到 decoded_output.txt")
+    print(f"🎉 处理完成，共收集 {total_found} 个代理地址，已保存到 decoded_output.txt")
 else:
     print("❌ 没有找到有效的代理数据")
