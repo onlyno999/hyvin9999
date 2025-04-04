@@ -6,7 +6,8 @@ import re
 URLS = [
     "https://alvin999.nbonlyno999.workers.dev/",
     "https://gob64.topmarco.tech",  # 替换为你的其他网页    ""
-    "https://subscheck.isfree.pp.ua/base64.txt"
+    "https://subscheck.isfree.pp.ua/base64.txt",
+    "https://raw.githubusercontent.com/shaoyouvip/free/refs/heads/main/base64.txt"
 ]
 
 # 请求头，模拟正常浏览器访问
