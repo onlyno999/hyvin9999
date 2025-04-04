@@ -11,16 +11,16 @@ URLS = [
     "https://gitlab.com/api/v4/projects/67260964/repository/files/yyyy02We%2FqQRLivILf/raw?ref=main&private"
 ]
 
-# 代理协议关键词（支持 trojan, hysteria2, vless, ss, hy）
-PROTOCOLS = ["trojan://", "hysteria2://", "vless://", "ss://", "hy://"]
+# 代理协议关键词（支持 vmess, trojan, hysteria2, vless, ss, hy）
+PROTOCOLS = ["vmess://", "trojan://", "hysteria2://", "vless://", "ss://", "hy://"]
 
 # 请求头，模拟正常浏览器访问
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
 
-decoded_text = ""
-total_found = 0
+# 存储去重后的代理信息
+proxy_set = set()
 
 for url in URLS:
     try:
@@ -34,11 +34,10 @@ for url in URLS:
             html_content = response.text
 
             # **1️⃣ 直接提取明文代理地址**
-            proxy_matches = re.findall(r'(trojan://[^\s]+|hysteria2://[^\s]+|vless://[^\s]+|ss://[^\s]+|hy://[^\s]+)', html_content)
+            proxy_matches = re.findall(r'(vmess://[^\s]+|trojan://[^\s]+|hysteria2://[^\s]+|vless://[^\s]+|ss://[^\s]+|hy://[^\s]+)', html_content)
 
             for proxy in proxy_matches:
-                decoded_text += f"From {url} (Already Decoded):\n{proxy}\n\n"
-                total_found += 1
+                proxy_set.add(proxy)
                 print(f"✅ 发现明文代理地址：{proxy}")
 
             # **2️⃣ 提取 Base64 片段**
@@ -53,8 +52,7 @@ for url in URLS:
 
                         # 只保留可能是代理链接的内容
                         if any(proto in decoded_str.lower() for proto in PROTOCOLS):
-                            decoded_text += f"Decoded from {url}:\n{decoded_str}\n\n"
-                            total_found += 1
+                            proxy_set.add(decoded_str)
                             print(f"✅ 成功解码 Base64 内容：{decoded_str}")
                 except Exception:
                     pass  # 忽略解码错误
@@ -66,9 +64,9 @@ for url in URLS:
         print(f"⚠️ 访问 {url} 时出错: {e}")
 
 # 只有找到代理数据时才写入文件
-if total_found > 0:
+if proxy_set:
     with open("decoded_output.txt", "w", encoding="utf-8") as f:
-        f.write(decoded_text)
-    print(f"🎉 处理完成，共收集 {total_found} 个代理地址，已保存到 decoded_output.txt")
+        f.write("\n".join(proxy_set) + "\n")
+    print(f"🎉 处理完成，共收集 {len(proxy_set)} 个代理地址，已保存到 decoded_output.txt")
 else:
     print("❌ 没有找到有效的代理数据")
