@@ -6,7 +6,7 @@ import re
 URLS = [
     "https://alvin999.nbonlyno999.workers.dev/",
     "https://gob64.topmarco.tech",  # 替换为你的其他网页    ""
-    "https://raw.githubusercontent.com/Surfboardv2ray/Proxy-sorter/main/submerge/converted.txt"
+    "https://subscheck.isfree.pp.ua/base64.txt"
 ]
 
 # 请求头，模拟正常浏览器访问
