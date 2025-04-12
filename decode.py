@@ -4,7 +4,7 @@ import re
 
 # 目标网页列表（可以添加多个）
 URLS = [
-    "https://alvin999.nbonlyno999.workers.dev/",
+    "https://alvin999.nbonlyno999.workers.dev",
     "https://gob64.topmarco.tech",
     "https://raw.githubusercontent.com/shaoyouvip/free/refs/heads/main/base64.txt",
     "https://gitlab.com/api/v4/projects/67260964/repository/files/yyyy02We%2FqQRLivILf/raw?ref=main&private",
