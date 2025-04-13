@@ -6,6 +6,7 @@ import re
 URLS = [
     "https://alvin999.nbonlyno999.workers.dev",
     "https://gob64.topmarco.tech",
+    "https://cdn.onezun.zone.id/b4e0e492-bb89-41ef-9d37-0116347d126e?b64",
     "https://raw.githubusercontent.com/shaoyouvip/free/refs/heads/main/base64.txt",
     "https://gitlab.com/api/v4/projects/67260964/repository/files/yyyy02We%2FqQRLivILf/raw?ref=main&private",
     "https://emm-7zy.pages.dev/CSDN",
