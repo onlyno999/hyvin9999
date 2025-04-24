@@ -12,6 +12,7 @@ URLS = [
     "https://subidx.isfree.pp.ua/base64.txt",
     "https://gy.lzjjjjjjj.pp.ua/sub?token=lzj666",
     "https://gy.xiaozi.us.kg/sub?token=lzj666",
+    "https://raw.githubusercontent.com/cipherorcom/free-nodes/refs/heads/main/base64.txt",
 ]
 
 # 代理协议关键词（支持 vmess, trojan, hysteria2, vless, ss, hy）
