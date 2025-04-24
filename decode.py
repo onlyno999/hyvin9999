@@ -8,10 +8,8 @@ URLS = [
     "https://gob64.topmarco.tech",
     "https://raw.githubusercontent.com/shaoyouvip/free/refs/heads/main/base64.txt",
     "https://gitlab.com/api/v4/projects/67260964/repository/files/yyyy02We%2FqQRLivILf/raw?ref=main&private",
-    "https://emm-7zy.pages.dev/CSDN",
-    "https://imperialb.in/r/xwpnhgtd",
+    "https://sub.mikeone.ggff.net/sub?token=6e300fe82f12874e439b76693aa179fb",
     "https://subidx.isfree.pp.ua/base64.txt",
-    "https://gy.xiaozi.us.kg/sub?token=2dd36d97e2cb7ab2af790ef1976d2afb&b64",
 ]
 
 # 代理协议关键词（支持 vmess, trojan, hysteria2, vless, ss, hy）
