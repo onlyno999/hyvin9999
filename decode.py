@@ -10,6 +10,8 @@ URLS = [
     "https://gitlab.com/api/v4/projects/67260964/repository/files/yyyy02We%2FqQRLivILf/raw?ref=main&private",
     "https://sub.mikeone.ggff.net/sub?token=6e300fe82f12874e439b76693aa179fb",
     "https://subidx.isfree.pp.ua/base64.txt",
+    "https://gy.lzjjjjjjj.pp.ua/sub?token=lzj666",
+    "https://gy.xiaozi.us.kg/sub?token=lzj666",
 ]
 
 # 代理协议关键词（支持 vmess, trojan, hysteria2, vless, ss, hy）
