@@ -6,6 +6,7 @@ import re
 URLS = [
     "https://alvin999.nbonlyno999.workers.dev",
     "https://gob64.topmarco.tech",
+    "https://proxypool.link/vmess/sub",
     "https://raw.githubusercontent.com/shaoyouvip/free/refs/heads/main/base64.txt",
     "https://gitlab.com/api/v4/projects/67260964/repository/files/yyyy02We%2FqQRLivILf/raw?ref=main&private",
     "https://gy.lzjjjjjjj.pp.ua/sub?token=lzj666",
