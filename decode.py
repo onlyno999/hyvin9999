@@ -61,8 +61,6 @@ URLS = [
     "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub8.txt",
     "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub9.txt",
     "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub10.txt",
-
-
 ]
 
 # 代理协议关键词（支持 vmess, trojan, hysteria2, vless, ss, hy）
