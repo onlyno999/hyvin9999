@@ -51,16 +51,6 @@ URLS = [
     "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub37.txt",
     "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub38.txt",
     "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub39.txt",
-    "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub1.txt",
-    "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub2.txt",
-    "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub3.txt",
-    "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub4.txt",
-    "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub5.txt",
-    "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub6.txt",
-    "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub7.txt",
-    "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub8.txt",
-    "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub9.txt",
-    "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub10.txt",
 ]
 
 # 代理协议关键词（支持 vmess, trojan, hysteria2, vless, ss, hy）
